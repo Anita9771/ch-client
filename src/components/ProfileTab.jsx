@@ -21,14 +21,18 @@ const ProfileTab = () => {
 
   if (!profile) return <p>Loading profile...</p>;
 
+  const fullName = [profile.firstName, profile.lastName].filter(Boolean).join(" ");
+
   return (
-    <div className="bg-white p-6 rounded shadow">
+    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
       <h2 className="text-lg font-semibold mb-4">User Profile</h2>
       <ul className="space-y-2">
-        <li><strong>Name:</strong> {profile.name}</li>
+        <li><strong>Name:</strong> {fullName || "—"}</li>
         <li><strong>Email:</strong> {profile.email}</li>
-        <li><strong>Username:</strong> {profile.username}</li>
-        <li><strong>Registered:</strong> {new Date(profile.createdAt).toLocaleDateString()}</li>
+        <li>
+          <strong>Registered:</strong>{" "}
+          {profile.createdAt ? new Date(profile.createdAt).toLocaleDateString() : "—"}
+        </li>
       </ul>
     </div>
   );
